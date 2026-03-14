@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Éclosion ✨ | Médiathèque de Bruay</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,500&family=Poppins:wght@200;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #3a5a40; /* Vert forêt élégant */
+            --accent-green: #a3b18a; /* Vert sauge doux */
+            --light-cream: #fefdf5; /* Crème papier pressé */
+            --text-dark: #1b3022;
+            --font-poetic: 'Cormorant Garamond', serif;
+            --font-main: 'Poppins', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            /* Dégradé aube de printemps : Bleu ciel très doux vers Rose pêche très pâle */
+            background: linear-gradient(135deg, #e3f2fd 0%, #fff3e0 100%);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Pour l'animation de fond */
+        }
+
+        /* Animation de particules en fond (optionnel, pour l'effet 'Wahou') */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%; height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj48Y2lyY2xlIGN4PSIxMCIgY3k9IjEwIiByPSIwLjUiIGZpbGw9IiNhM2IxOGEiIGZpbGwtb3BhY2l0eT0iMC4zIi8+PC9zdmc+');
+            opacity: 0.5;
+            animation: backgroundMove 20s linear infinite;
+        }
+
+        @keyframes backgroundMove {
+            from { background-position: 0 0; }
+            to { background-position: 500px 500px; }
+        }
+
+        /* Effet Glassmorphism (Verre dépoli) pour le conteneur */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px); /* Flou du fond */
+            -webkit-backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.06);
+            max-width: 750px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-poetic);
+            font-size: 3rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--primary-green);
+            margin: 0 0 5px 0;
+        }
+
+        .subtitle {
+            font-weight: 200;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #7f8c8d;
+        }
+
+        /* Layout en Grille Épurée */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(163, 177, 138, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .info-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            border-color: var(--accent-green);
+        }
+
+        .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .content {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            min-height: 40px;
+            font-weight: 400;
+        }
+
+        /* La Contrainte Oulipo en plein largeur */
+        .special-rule {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(58, 90, 64, 0.1) 0%, rgba(255,255,255,0.8) 100%);
+            border: 1px solid rgba(58, 90, 64, 0.3);
+        }
+
+        .special-rule .content {
+            font-family: var(--font-poetic);
+            font-size: 1.4rem;
+            color: var(--primary-green);
+            font-style: italic;
+        }
+
+        /* Bouton au design Minimaliste */
+        button {
+            width: 100%;
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 18px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(58, 90, 64, 0.2);
+        }
+
+        button:hover {
+            background-color: #2d3e27;
+            box-shadow: 0 15px 30px rgba(58, 90, 64, 0.4);
+            transform: translateY(-2px);
+        }
+
+        #ia-status {
+            text-align: center;
+            font-size: 0.75rem;
+            margin-top: 20px;
+            color: #95a5a6;
+            font-weight: 200;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: 1fr; }
+            .special-rule { grid-column: span 1; }
+            .glass-card { padding: 30px; }
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-card">
+    <div class="header">
+        <h1>Éclosion Poétique</h1>
+        <div class="subtitle">Intelligence Créative • 21 Mars 2026</div>
+    </div>
+    
+    <div class="grid">
+        <div class="info-box">
+            <span class="label">Pulsation du Sujet</span>
+            <div id="sujet" class="content">—</div>
+        </div>
+        <div class="info-box">
+            <span class="label">Ambiance Sonore</span>
+            <div id="ambiance" class="content">—</div>
+        </div>
+        <div class="info-box">
+            <span class="label">Format Littéraire</span>
+            <div id="format" class="content">—</div>
+        </div>
+        <div class="info-box">
+            <span class="label">Cible Algorithmique</span>
+            <div id="public" class="content">—</div>
+        </div>
+        <div class="info-box special-rule">
+            <span class="label">Défi de l'IA (Algorithme Oulipo)</span>
+            <div id="contrainte" class="content">L'IA attend votre impulsion pour le 18 Mars 2026...</div>
+        </div>
+    </div>
+
+    <button onclick="generer()">GÉNÉRER L'INSPIRATION</button>
+    <div id="ia-status">Optimisé pour la Médiathèque de Bruay-sur-l'Escaut.</div>
+</div>
+
+<script>
+    const bases = {
+        sujets: [
+            "La brume sur les corons de Bruay", "Le réveil des abeilles", "Une lettre d'amour trouvée dans un vieux livre", 
+            "La fonte des dernières neiges", "Le premier café en terrasse", "Un poème oublié sur un banc",
+            "Le reflet du printemps dans l'Escaut", "Le silence d'une médiathèque à l'aube", "Une fleur qui pousse dans une fissure",
+            "Le vent qui tourne les pages d'un dictionnaire", "La renaissance du terril", "L'odeur du papier frais"
+        ],
+        ambiances: [
+            "Piano mélancolique", "Chants d'oiseaux (naturel)", "Bruit de pluie fine", 
+            "Jazz printanier", "Silence absolu", "Violon nostalgique", 
+            "Ambiance de marché de village", "Électro-chill doux", "Gouttes d'eau sur métal"
+        ],
+        formats: [
+            "Haïku (3 vers)", "Calligramme (dessiner avec les mots)", "Acrostiche (mot vertical)", 
+            "Poème en prose", "Chanson de 4 vers", "Cadavre exquis (à plusieurs)",
+            "Épopée minuscule", "Slam rythmé", "Tanka (5 vers)"
+        ],
+        publics: [
+            "Enfants (6-10 ans)", "Seniors (Club de lecture)", "Ados (atelier écriture créative)", 
+            "Intergénérationnel (Mixte)", "Public éloigné de la lecture", "Passagers du samedi matin",
+            "Classe d'école primaire", "Les lève-tôt"
+        ],
+        contraintes: [
+            "Interdiction d'utiliser le mot 'FLEUR' ou 'PRINTEMPS'.",
+            "Chaque vers doit commencer par la même lettre que le précédent.",
+            "Inclure trois mots commençant par 'B' (comme Bruay).",
+            "Finir obligatoirement par une question.",
+            "Le poème doit être écrit en forme de losange.",
+            "Utiliser au moins un mot en patois du Nord (ex: 'Ch'ti', 'Biloute', 'Ducasse').",
+            "Écrire le poème à l'envers : la fin en premier.",
+            "Utiliser une métaphore liée aux mines ou au charbon pour parler du renouveau.",
+            "Rimer uniquement avec des sons en 'OUI' (comme réjoui).",
+            "Ecrire sans aucun adjectif.",
+            "Inclure un élément technologique moderne.",
+            "Utiliser la structure 'Je me souviens...'."
+        ]
+    };
+
+    function generer() {
+        // Animation douce du statut de l'IA
+        document.getElementById('ia-status').innerText = "Analyse des patterns poétiques en cours...";
+        document.getElementById('ia-status').style.color = "#a3b18a";
+        
+        setTimeout(() => {
+            // Sélection aléatoire
+            document.getElementById('sujet').innerText = bases.sujets[Math.floor(Math.random() * bases.sujets.length)];
+            document.getElementById('ambiance').innerText = bases.ambiances[Math.floor(Math.random() * bases.ambiances.length)];
+            document.getElementById('format').innerText = bases.formats[Math.floor(Math.random() * bases.formats.length)];
+            document.getElementById('public').innerText = bases.publics[Math.floor(Math.random() * bases.publics.length)];
+            document.getElementById('contrainte').innerText = bases.contraintes[Math.floor(Math.random() * bases.contraintes.length)];
+            
+            // Statut de succès
+            document.getElementById('ia-status').innerText = "Configuration optimisée générée avec succès pour Bruay.";
+            document.getElementById('ia-status').style.color = "#95a5a6";
+            
+            // Petite animation sur les boîtes pour montrer le changement
+            const boxes = document.querySelectorAll('.info-box');
+            boxes.forEach(box => {
+                box.style.animation = 'none'; // Reset
+                box.offsetHeight; // Trigger reflow
+                box.style.animation = 'fadeIn 0.5s ease-out';
+            });
+
+        }, 400); // Délai pour simuler la réflexion
+    }
+
+    // Ajout d'une animation fadeIn en CSS
+    const styleSheet = document.styleSheets[0];
+    styleSheet.insertRule(`
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    `, styleSheet.cssRules.length);
+
+</script>
+
+</body>
+</html>
